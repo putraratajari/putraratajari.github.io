@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Putra Rat Ajari" />
-  <meta name="description" content="Portfolio of Putra Rat Ajari — Accounting, Finance, SAP S/4HANA, budgeting, Power BI, Python data processing, Google Colab, and workflow automation." />
-  <meta name="keywords" content="Putra Rat Ajari, accounting, finance, SAP S/4HANA, accounts receivable, budgeting, Power BI, Python, pandas, Google Colab, GitHub Actions, portfolio" />
+  <meta name="description" content="Portfolio of Putra Rat Ajari — Accounting, Finance, SAP S/4HANA, budgeting, Power BI, Python data processing, Google Colab, workflow automation, and the SIPERI budget portal." />
+  <meta name="keywords" content="Putra Rat Ajari, accounting, finance, SAP S/4HANA, accounts receivable, budgeting, Power BI, Python, pandas, Google Colab, GitHub Actions, SIPERI, budget portal, web development, portfolio" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#f7f8fa" />
 
@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="https://putraratajari.com/assets/social-preview.png" />
 
   <title>Putra Rat Ajari | Accounting, Finance, Data & Automation</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20260826-1454" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261129-siperi" />
 
   <script type="application/ld+json">
   {
@@ -50,7 +50,9 @@
       "Power BI",
       "Python",
       "Google Colab",
-      "Workflow Automation"
+      "Workflow Automation",
+      "Web Development",
+      "Government Budgeting"
     ],
     "sameAs": [
       "https://github.com/putraratajari"
@@ -74,6 +76,7 @@
 
       <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
         <a href="#about">About</a>
+        <a href="#siperi">SIPERI</a>
         <a href="#projects">Finance & BI</a>
         <a href="#automation">Automation</a>
         <a href="#experience">Experience</a>
@@ -155,6 +158,83 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section siperi-feature" id="siperi" aria-labelledby="siperi-title">
+      <div class="container">
+        <div class="section-heading section-heading-wide reveal">
+          <div>
+            <p class="eyebrow">Flagship build · Live product</p>
+            <h2 id="siperi-title">SIPERI: a budget portal for a national ministry, built from scratch.</h2>
+          </div>
+          <p class="section-side-note">
+            Sistem Informasi Penyusunan, Revisi, dan Realisasi Anggaran, the budget-information portal for the Ministry of Agrarian Affairs and Spatial Planning (ATR/BPN).
+          </p>
+        </div>
+
+        <div class="siperi-stage reveal">
+          <figure class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-url"><b class="live-dot"></b>siperi.id</span>
+            </div>
+            <div class="browser-screen">
+              <video id="siperi-video" muted loop playsinline preload="metadata" poster="assets/siperi-poster.webp"
+                     aria-label="Screen recording of the SIPERI portal: home page, yearly budget cycle, revision catalog, knowledge center, assistant, and dark mode">
+                <source src="assets/siperi-demo.mp4" type="video/mp4" />
+              </video>
+              <button class="video-toggle" type="button" aria-pressed="false" aria-controls="siperi-video">
+                <span class="video-toggle-icon" aria-hidden="true"></span>
+                <span class="video-toggle-label">Pause demo</span>
+              </button>
+            </div>
+            <figcaption>Walkthrough recorded from the live site.</figcaption>
+          </figure>
+
+          <aside class="siperi-story">
+            <p class="project-index">From link page to product</p>
+            <p class="siperi-lead">
+              SIPERI began as a Google Sites page and a Linktree. Budget staff had to know which folder to open before they could find anything.
+              I rebuilt it as a single portal where every reference, template, and workflow is one search away.
+            </p>
+            <dl class="siperi-facts">
+              <div><dt>140+</dt><dd>curated budget resources, 2022–2026</dd></div>
+              <div><dt>96</dt><dd>page revision handbook, readable in the browser</dd></div>
+              <div><dt>1</dt><dd>search box instead of scattered links</dd></div>
+            </dl>
+            <div class="siperi-actions">
+              <a class="btn btn-primary" href="https://siperi.id/" target="_blank" rel="noopener noreferrer">Open siperi.id ↗</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="siperi-features">
+          <article class="reveal">
+            <h3>Search &amp; shareable filters</h3>
+            <p>One search across budgeting, revision, POK, and realization documents, with synonym matching. Year, stage, and category filters live in the URL, so a filtered view can be shared straight to a team chat.</p>
+          </article>
+          <article class="reveal">
+            <h3>Annual budget cycle</h3>
+            <p>A month-by-month view of what runs this year and what to prepare for next year, from revision windows to DIPA preparation, linked to the documents each step needs.</p>
+          </article>
+          <article class="reveal">
+            <h3>AI assistant with citations</h3>
+            <p>Answers revision questions from the approved handbook and catalog only, and cites its sources. Runs on Cloudflare Workers AI with bot verification, rate limits, a daily usage cap, and no stored chat history.</p>
+          </article>
+          <article class="reveal">
+            <h3>Built to be used daily</h3>
+            <p>Light and dark themes, a motion pause, responsive layouts down to small phones, and keyboard access. Plain HTML, CSS, and JavaScript, published automatically through GitHub Actions.</p>
+          </article>
+        </div>
+
+        <div class="siperi-footer reveal">
+          <div class="mini-meta">
+            <span>HTML / CSS / JavaScript</span><span>GitHub Pages</span><span>GitHub Actions</span>
+            <span>Cloudflare Workers AI</span><span>Retrieval with citations</span><span>Turnstile</span><span>Accessibility</span>
+          </div>
+          <p class="siperi-role"><strong>My role:</strong> concept, information architecture, UI design, front-end build, and AI assistant integration.</p>
         </div>
       </div>
     </section>
@@ -262,7 +342,7 @@
             <p class="eyebrow">Data Engineering & Automation</p>
             <h2>Practical tools built to reduce repetitive work and make large data usable.</h2>
           </div>
-          <p class="section-side-note">Selected technical projects using Python, Colab, Google Sites, and GitHub.</p>
+          <p class="section-side-note">Selected technical projects using Python, Colab, and GitHub.</p>
         </div>
 
         <article class="case-study reveal">
@@ -295,23 +375,7 @@
           </div>
         </article>
 
-        <div class="automation-grid">
-          <article class="automation-card reveal siperi-card">
-            <div class="live-badge"><span></span> Live project</div>
-            <p class="project-index">08 / Google Sites</p>
-            <h3>SIPERI 2.0</h3>
-            <p>
-              A web-based information portal built with Google Sites and organized as a practical single-entry point for work information and supporting resources.
-            </p>
-            <div class="siperi-points" aria-label="SIPERI 2.0 project summary">
-              <div><span>Purpose</span><strong>Centralize access to frequently used information.</strong></div>
-              <div><span>Build</span><strong>Structured web navigation and grouped resource access.</strong></div>
-              <div><span>Platform</span><strong>Google Sites.</strong></div>
-            </div>
-            <div class="mini-meta"><span>Google Sites</span><span>Web Portal</span><span>Information Access</span></div>
-            <a class="inline-action" href="https://sites.google.com/view/siperiatrbpn?usp=sharing" target="_blank" rel="noopener noreferrer">Open SIPERI 2.0 ↗</a>
-          </article>
-
+        <div class="automation-grid automation-grid-single">
           <article class="automation-card automation-card-visual reveal">
             <div class="automation-flow" aria-label="GitHub automation workflow illustration">
               <div class="flow-node">Source data</div>
@@ -323,7 +387,7 @@
               <div class="flow-node success">Updated result ✓</div>
             </div>
             <div>
-              <p class="project-index">09 / GitHub Actions</p>
+              <p class="project-index">08 / GitHub Actions</p>
               <h3>Scheduled Workflow Automation</h3>
               <p>
                 Built GitHub Actions-based automation for repeatable checking workflows, allowing scheduled or dispatched runs without manually starting the same process each time.
@@ -335,7 +399,7 @@
 
         <article class="colab-project reveal">
           <div class="colab-copy">
-            <p class="project-index">10 / Google Colab Automation</p>
+            <p class="project-index">09 / Google Colab Automation</p>
             <h3>Automated Budget & Document Validation</h3>
             <p>
               Built reusable Google Colab notebooks for budget validation and document-checking workflows that can be run from Google Drive without requiring a local development setup.
@@ -463,6 +527,6 @@
     </div>
   </footer>
 
-  <script src="assets/script.js?v=20260826-1454"></script>
+  <script src="assets/script.js?v=20261129-siperi"></script>
 </body>
 </html>

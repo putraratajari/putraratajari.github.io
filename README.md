@@ -18,3 +18,21 @@ This build intentionally preserves the current live visual design and hero secti
 ## Deployment
 
 Upload the contents of the UPDATE ONLY package to the root of `putraratajari.github.io`, replacing files with the same names. The existing `documents/` and unchanged project images do not need to be re-uploaded.
+
+## v2.3: SIPERI flagship section (Nov 2026)
+
+- New section `#siperi` (after About) with a muted, looping demo recorded from https://siperi.id/
+- Video: `assets/siperi-demo.mp4` (H.264, ~1.4 MB), poster: `assets/siperi-poster.webp`
+- Autoplays only while visible, never when the visitor prefers reduced motion, and has a Pause/Play button
+- The old "SIPERI 2.0 / Google Sites" card was removed; automation projects renumbered 08–09
+
+## Update lokal (cara cepat)
+
+Folder lokal: `D:\ANTIGRAVITY\putraratajari.github.io`
+
+1. Edit `index.html`, `assets/styles.css`, atau `assets/script.js`.
+2. Preview: jalankan `npx serve .` di folder ini, lalu buka alamat yang muncul (biasanya http://localhost:3000).
+3. Jika CSS/JS diubah, naikkan angka `?v=` di `index.html` agar browser tidak memakai cache lama.
+4. Terbitkan: `git add -A`, `git commit -m "..."`, `git push`. GitHub Pages memperbarui putraratajari.com dalam 1–2 menit.
+
+Mengganti video SIPERI: timpa `assets/siperi-demo.mp4` (format MP4/H.264, usahakan < 5 MB) dan `assets/siperi-poster.webp` dengan nama yang sama.
