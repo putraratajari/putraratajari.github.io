@@ -36,3 +36,9 @@ Folder lokal: `D:\ANTIGRAVITY\putraratajari.github.io`
 4. Terbitkan: `git add -A`, `git commit -m "..."`, `git push`. GitHub Pages memperbarui putraratajari.com dalam 1–2 menit.
 
 Mengganti video SIPERI: timpa `assets/siperi-demo.mp4` (format MP4/H.264, usahakan < 5 MB) dan `assets/siperi-poster.webp` dengan nama yang sama.
+
+## v2.4: ikon, pratinjau link, dan tidak diindeks mesin pencari (Nov 2026)
+
+- Favicon (`assets/favicon.svg`, `favicon-32.png`), ikon Apple/Android (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`).
+- Kartu pratinjau link 1200×630 (`assets/social-preview.png`) untuk WhatsApp, LinkedIn, Facebook, X.
+- `<meta name="robots" content="noindex, nofollow, noarchive">`: situs tetap bisa dibuka lewat putraratajari.com, tetapi tidak dicantumkan di Google, Bing, Yahoo, DuckDuckGo. Jangan menambah `Disallow` di robots.txt (mesin pencari harus bisa membaca tag ini). Untuk tampil lagi di pencarian, ganti isinya menjadi `index, follow`.
