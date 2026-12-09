@@ -12,6 +12,9 @@
   --shadow: 0 18px 50px rgba(11, 34, 57, .10);
   --radius: 24px;
   --container: 1180px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 * { box-sizing: border-box; }
@@ -79,7 +82,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero h1 span { color: var(--accent); }
 .hero-lead { max-width: 720px; margin: 28px 0 0; color: var(--muted); font-size: 19px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 13px; font-size: 14px; font-weight: 800; border: 1px solid transparent; transition: .2s ease; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 13px; font-size: 14px; font-weight: 800; border: 1px solid transparent; transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), background-color .2s, border-color .2s, color .2s; }
 .btn:hover { transform: translateY(-2px); }
 .btn-primary { color: #fff; background: var(--navy); box-shadow: 0 10px 26px rgba(11,34,57,.18); }
 .btn-secondary { color: var(--navy); background: #fff; border-color: var(--line); }
@@ -163,8 +166,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-wrap { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 24px; }
 .footer-wrap p { margin: 0; }
 
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -206,6 +207,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
     gap: 3px;
   }
   .primary-nav.open { display: flex; }
+  .js .primary-nav {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(.98);
+    transform-origin: top right;
+    transition: opacity .16s var(--ease-in), transform .16s var(--ease-in), visibility 0s linear .16s;
+  }
+  .js .primary-nav.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: opacity .22s var(--ease-out), transform .3s var(--ease-out), visibility 0s;
+  }
   .primary-nav a { padding: 11px 10px; border-radius: 10px; }
   .hero { padding-top: 58px; }
   .hero h1 { font-size: clamp(44px, 13vw, 64px); }
@@ -466,4 +483,107 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .browser-bar { padding: 9px 12px; }
   .browser-dots { display: none; }
   .automation-grid-single .automation-card-visual { grid-template-columns: 1fr; }
+}
+
+/* ===== Motion layer (2026-12) =====
+   Weighting: Jakub (subtle polish) primary, Jhey (expressive) for rare moments, Emil (restraint) for nav and buttons.
+   Hidden start states live only under .js + no-preference, so content stays visible without JS or with reduced motion. */
+
+/* Always-on, non-motion helpers */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: 2px; background: linear-gradient(90deg in oklch, var(--accent), #2f9fd0); transform-origin: left; transform: scaleX(var(--progress, 0)); pointer-events: none; }
+.site-header { transition: box-shadow .3s var(--ease-out), background-color .3s; }
+.site-header.is-scrolled { box-shadow: 0 1px 0 rgba(11,34,57,.04), 0 8px 24px rgba(11,34,57,.06); }
+@media (min-width: 721px) { .primary-nav { position: relative; } }
+.primary-nav a { transition: color .2s; }
+.primary-nav a.is-active { color: var(--navy); }
+.nav-indicator { position: absolute; left: 0; bottom: -8px; width: 100px; height: 2px; background: var(--accent); transform-origin: left; opacity: 0; pointer-events: none; transition: transform .45s var(--ease-out), opacity .2s; }
+.nav-indicator.is-on { opacity: 1; }
+.btn:active { transform: scale(.97); transition-duration: .08s; }
+.btn-primary:hover { box-shadow: 0 14px 32px rgba(11,34,57,.24); }
+.btn-secondary:hover, .btn-ghost:hover { border-color: #b9c4cd; }
+.contact-actions .btn-secondary:hover, .contact-actions .btn-ghost:hover { border-color: rgba(255,255,255,.5); }
+.arrow { display: inline-block; margin-left: 4px; transition: transform .3s var(--ease-out); }
+a:hover > .arrow { transform: translate(2px, -2px); }
+.menu-toggle span { transition: transform .3s var(--ease-out), opacity .15s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Cursor spotlight on cards (inspired by Aceternity "card spotlight", rebuilt in plain CSS) */
+.project-card, .credential-card, .automation-card { position: relative; isolation: isolate; }
+.project-card::after, .credential-card::after, .automation-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(11,117,108,.10), transparent 60%);
+  opacity: 0; transition: opacity .35s var(--ease-out);
+}
+.project-card:hover::after, .credential-card:hover::after, .automation-card:hover::after { opacity: 1; }
+.project-card { transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .35s; }
+.project-card:hover { border-color: #c9d3da; }
+.project-card-media { overflow: hidden; }
+.project-card-media img { transition: transform .7s var(--ease-out); }
+.project-card:hover .project-card-media img { transform: scale(1.03); }
+.credential-card { transition: border-color .3s; }
+.credential-card:hover { border-color: #c9d3da; }
+.timeline { position: relative; border-left: 0; }
+.timeline::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: #c7cfd6; transform-origin: top; }
+.portrait-card { transform-style: preserve-3d; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; translate: 0 var(--rise, 16px); filter: blur(var(--blur, 6px)); } }
+  @keyframes pop { from { opacity: 0; scale: .92; translate: 0 8px; filter: blur(4px); } }
+  @keyframes draw-y { from { scale: 1 0; } }
+  @keyframes settle { from { scale: 1.08; } }
+  @keyframes screen-in { from { opacity: 0; transform: perspective(1400px) rotateX(9deg) translateY(28px) scale(.97); } }
+  @keyframes show { to { opacity: 1; } }
+
+  /* Scroll reveal: opacity + translate + blur, staggered by --i (set in script.js) */
+  .js .reveal { opacity: 0; }
+  .js .reveal.is-visible { opacity: 1; animation: rise .8s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+
+  /* Hero intro: runs once on load */
+  .js .hero-copy > * { animation: rise .9s var(--ease-out) both; }
+  .js .hero-copy .eyebrow { animation-delay: .05s; }
+  .js .hero-copy .hero-lead { animation-delay: .5s; }
+  .js .hero-copy .hero-actions { animation-delay: .62s; }
+  .js .hero-copy .hero-meta { animation-delay: .74s; }
+  .js .hero h1 { animation: none; opacity: 0; }
+  .js .hero h1:not(.is-split) { animation: show 0s 1.2s forwards; } /* safety net if splitting never runs */
+  .js .hero h1.is-split { opacity: 1; }
+  .hero h1 .w { display: inline-block; --rise: .35em; --blur: 10px; animation: rise 1s var(--ease-out) both; animation-delay: calc(.14s + var(--w) * 55ms); }
+  .js .portrait-card { animation: rise 1.1s var(--ease-out) .18s both; --rise: 28px; --blur: 8px; }
+  .js .portrait-card img { animation: settle 1.8s var(--ease-out) .18s both; }
+  .js .floating-card-a { animation: pop .7s var(--ease-out) .8s both; }
+  .js .floating-card-b { animation: pop .7s var(--ease-out) .95s both; }
+
+  /* SIPERI: the product screen lands flat */
+  .js .siperi-stage.is-visible { animation: none; }
+  .js .siperi-stage.is-visible .browser-frame { animation: screen-in 1.2s var(--ease-out) both; }
+  .js .siperi-stage.is-visible .siperi-story { animation: rise .9s var(--ease-out) .25s both; }
+
+  /* About: chips settle in after the copy */
+  .js .about-copy.is-visible .chips span { animation: pop .5s var(--ease-out) both; animation-delay: calc(.35s + var(--c, 0) * 28ms); }
+
+  /* GitHub Actions flow: each step lights up in order */
+  .js .automation-card-visual.is-visible .automation-flow > * { animation: rise .55s var(--ease-out) both; --rise: 6px; --blur: 3px; animation-delay: calc(.3s + var(--s, 0) * 170ms); }
+  .js .automation-card-visual.is-visible .flow-line { animation-name: draw-y; transform-origin: top; }
+  .js .automation-card-visual.is-visible .flow-node.success { animation-name: pop; }
+
+  /* Experience: the line draws, then each role follows */
+  .js .timeline.reveal.is-visible { animation: none; }
+  .js .timeline.reveal::before { scale: 1 0; }
+  .js .timeline.is-visible::before { animation: draw-y 1.4s var(--ease-in-out) .1s forwards; }
+  .js .timeline.is-visible .timeline-item { animation: rise .8s var(--ease-out) both; animation-delay: calc(.2s + var(--i, 0) * 140ms); }
+  .js .timeline.is-visible .timeline-item::before { animation: pop .5s var(--ease-out) both; animation-delay: calc(.25s + var(--i, 0) * 140ms); }
+}
+
+@media (max-width: 720px) {
+  .nav-indicator { display: none; }
+  .primary-nav a.is-active { background: var(--surface-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .primary-nav, .js .primary-nav.open, .menu-toggle span, .nav-indicator, .project-card-media img, .arrow { transition: none; }
+  .project-card:hover .project-card-media img, a:hover > .arrow, .btn:active { transform: none; }
+  .scroll-progress { display: none; }
 }
